@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Codeterna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --admin-primary: #4a148c;
+            --admin-secondary: #7b1fa2;
+            --admin-accent: #e1bee7;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .admin-login-container {
+            width: 380px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .admin-login-header {
+            background: linear-gradient(to right, var(--admin-primary), var(--admin-secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .admin-login-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .admin-login-header p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+        }
+        
+        .admin-login-form {
+            padding: 30px;
+        }
+        
+        .admin-input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .admin-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .admin-input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .admin-input-group input:focus {
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(74, 20, 140, 0.1);
+            outline: none;
+        }
+        
+        .admin-input-group i {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: var(--admin-primary);
+        }
+        
+        .admin-login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--admin-primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-login-btn:hover {
+            background: var(--admin-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .admin-login-footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .admin-login-footer a {
+            color: var(--admin-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="admin-login-header">
+            <h1>Admin Portal</h1>
+            <p>Access your administrative dashboard</p>
+        </div>
+        
+        <form class="admin-login-form" action="auth_admin.php" method="POST">
+            <div class="admin-input-group">
+                <label for="admin-email">Admin Email</label>
+                <input type="email" id="admin-email" name="email" required>
+                <i class="fas fa-user-shield"></i>
+            </div>
+            
+            <div class="admin-input-group">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" name="password" required>
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <input type="hidden" name="role" value="admin">
+            
+            <button type="submit" class="admin-login-btn">Login as Admin</button>
+        </form>
+        
+        <div class="admin-login-footer">
+            <a href="index.html">← Back to Home</a> | 
+            <a href="employee_login.html">Employee Login</a>
+        </div>
+    </div>
+</body>
+</html>

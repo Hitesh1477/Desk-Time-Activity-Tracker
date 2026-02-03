@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Login | Codeterna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --employee-primary: #0277bd;
+            --employee-secondary: #0288d1;
+            --employee-accent: #b3e5fc;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e1f5fe, #b3e5fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .employee-login-container {
+            width: 380px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .employee-login-header {
+            background: linear-gradient(to right, var(--employee-primary), var(--employee-secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .employee-login-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .employee-login-header p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+        }
+        
+        .employee-login-form {
+            padding: 30px;
+        }
+        
+        .employee-input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .employee-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .employee-input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .employee-input-group input:focus {
+            border-color: var(--employee-primary);
+            box-shadow: 0 0 0 3px rgba(2, 119, 189, 0.1);
+            outline: none;
+        }
+        
+        .employee-input-group i {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: var(--employee-primary);
+        }
+        
+        .employee-login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--employee-primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .employee-login-btn:hover {
+            background: var(--employee-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .remember-me input {
+            margin-right: 8px;
+        }
+        
+        .employee-login-footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .employee-login-footer a {
+            color: var(--employee-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="employee-login-container">
+        <div class="employee-login-header">
+            <h1>Employee Portal</h1>
+            <p>Track your work activities</p>
+        </div>
+        
+        <form class="employee-login-form" action="auth_employee.php" method="POST">
+            <div class="employee-input-group">
+                <label for="employee-email">Work Email</label>
+                <input type="email" id="employee-email" name="email" required>
+                <i class="fas fa-user-tie"></i>
+            </div>
+            
+            <div class="employee-input-group">
+                <label for="employee-password">Password</label>
+                <input type="password" id="employee-password" name="password" required>
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <div class="remember-me">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Remember me</label>
+            </div>
+            
+            <input type="hidden" name="role" value="employee">
+            
+            <button type="submit" class="employee-login-btn">Login as Employee</button>
+        </form>
+        
+        <div class="employee-login-footer">
+            <a href="index.html">← Back to Home</a> | 
+            <a href="admin_login.html">Admin Login</a>
+        </div>
+    </div>
+</body>
+</html>
